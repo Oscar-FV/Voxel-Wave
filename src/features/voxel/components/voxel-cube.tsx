@@ -2,22 +2,23 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { Matrix4 } from 'three'
 import type { InstancedMesh } from 'three'
-import { buildVoxelGrid } from '../build-voxel-grid'
+import { buildVoxelCube } from '../build-voxel-cube'
 
 type VoxelCubeProps = {
   size?: number
-  spacing?: number
   voxelSize?: number
   color?: string
 }
 
 export function VoxelCube({
   size = 20,
-  spacing = 1,
-  voxelSize = spacing,
+  voxelSize = 1,
   color = '#8b5cf6',
 }: VoxelCubeProps) {
-  const voxels = useMemo(() => buildVoxelGrid({ size, spacing }), [size, spacing])
+  const positions = useMemo(
+    () => buildVoxelCube({ size, voxelSize }),
+    [size, voxelSize],
+  )
   const meshRef = useRef<InstancedMesh>(null)
 
   useLayoutEffect(() => {
@@ -26,19 +27,19 @@ export function VoxelCube({
 
     const matrix = new Matrix4()
 
-    voxels.forEach(({ position }, index) => {
+    positions.forEach((position, index) => {
       matrix.makeTranslation(...position)
       mesh.setMatrixAt(index, matrix)
     })
 
     mesh.instanceMatrix.needsUpdate = true
     mesh.computeBoundingSphere()
-  }, [voxels])
+  }, [positions])
 
   return (
     <instancedMesh
       ref={meshRef}
-      args={[undefined, undefined, voxels.length]}
+      args={[undefined, undefined, positions.length]}
       castShadow
       receiveShadow
     >

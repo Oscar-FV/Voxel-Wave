@@ -1,21 +1,46 @@
-import { Canvas } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { AdaptiveDpr, OrbitControls, Stats } from '@react-three/drei'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { useRef } from 'react'
+import type { DirectionalLight } from 'three'
 import './App.css'
 import { VoxelCube } from './features/voxel/components/voxel-cube'
+
+function CameraLight() {
+  const lightRef = useRef<DirectionalLight>(null)
+
+  useFrame(({ camera }) => {
+    lightRef.current?.position.copy(camera.position)
+  })
+
+  return (
+    <directionalLight
+      ref={lightRef}
+      intensity={0.8}
+      color="#38bdf8"
+    />
+  )
+}
 
 function Scene() {
   return (
     <>
-      <ambientLight intensity={0.55} />
+      <hemisphereLight
+        color="#dbeafe"
+        groundColor="#111827"
+        intensity={0.8}
+      />
       <directionalLight position={[5, 8, 5]} intensity={1.2} castShadow />
-      <pointLight position={[-4, 3, -3]} intensity={0.7} color="#38bdf8" />
-      <VoxelCube size={20} spacing={0.4} color="#8b5cf6" />
+      <CameraLight />
+      <VoxelCube size={20} voxelSize={0.4} color="#8b5cf6" />
+      <AdaptiveDpr />
+      {import.meta.env.DEV && <Stats />}
       <OrbitControls
         enablePan={false}
         // autoRotate
         // autoRotateSpeed={0.6}
         minDistance={7}
         maxDistance={18}
+        regress
       />
     </>
   )
