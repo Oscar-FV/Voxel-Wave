@@ -59,20 +59,6 @@ Possible properties:
 
 ---
 
-# Long Term Vision
-
-VoxelWave should evolve into a voxel rendering engine capable of rendering different structures.
-
-Examples:
-
-- Cube
-- Sphere
-- Tunnel
-- Infinite terrain
-- Custom voxel models
-
-The audio system should remain independent from the renderer.
-
 ---
 
 # Systems
