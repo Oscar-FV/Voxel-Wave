@@ -29,7 +29,7 @@ The project prioritizes visual quality, experimentation and creativity over busi
 
 # Initial MVP
 
-## Rendering
+## Rendering - DONE
 
 - Render a voxel cube.
 - Only render surface voxels.
